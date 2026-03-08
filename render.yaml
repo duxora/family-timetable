@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: family-timetable
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false
+      - key: TIMETABLE_SPREADSHEET_ID
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
